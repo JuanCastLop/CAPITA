@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capita — Consultoría financiera para empresas que crecen</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Calibri','Segoe UI',sans-serif;background:#0C3547;color:#0C3547;overflow-x:hidden;}
+
+  /* ===== TAB BAR ===== */
+  .tab-bar{position:sticky;top:0;z-index:100;display:flex;background:#0C3547;border-bottom:3px solid #C9A84C;overflow-x:auto;white-space:nowrap;}
+  .tab-btn{flex:1;min-width:120px;padding:14px 10px;text-align:center;color:#8FAAB8;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;border:none;background:transparent;letter-spacing:.3px;}
+  .tab-btn:hover{color:#EAF3F8;background:rgba(201,168,76,.15);}
+  .tab-btn.active{background:#C9A84C;color:#fff;}
+
+  /* ===== TAB CONTENT ===== */
+  .tab-content{display:none;min-height:calc(100vh - 54px);animation:fadeIn .45s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ===== SLIDE WRAPPER ===== */
+  .slide{padding:48px 6% 60px;max-width:1200px;margin:0 auto;position:relative;}
+
+  /* ===== HEADER BAR ===== */
+  .header-bar{background:#0C3547;color:#fff;padding:18px 28px;border-radius:8px;font-size:22px;font-weight:700;margin-bottom:28px;letter-spacing:.5px;}
+  .slide-subtitle{font-size:16px;color:#3A6070;margin-bottom:30px;line-height:1.6;}
+
+  /* ===== CARDS ===== */
+  .cards-grid{display:grid;gap:20px;}
+  .cards-2x2{grid-template-columns:1fr 1fr;}
+  .cards-3{grid-template-columns:1fr 1fr 1fr;}
+  .cards-4{grid-template-columns:1fr 1fr 1fr 1fr;}
+  .cards-1{grid-template-columns:1fr;}
+
+  .card{background:#fff;border-radius:10px;padding:22px 24px;border-left:4px solid #C9A84C;box-shadow:0 2px 12px rgba(12,53,71,.07);transition:transform .25s,box-shadow .25s;display:flex;align-items:flex-start;gap:14px;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(12,53,71,.13);}
+  .card-icon{font-size:28px;flex-shrink:0;line-height:1.2;}
+  .card-body{}
+  .card-title{font-weight:700;font-size:15px;color:#0C3547;margin-bottom:4px;}
+  .card-desc{font-size:13.5px;color:#4A6D7A;line-height:1.5;}
+  .card.crema{background:#F8F6F1;}
+  .card.red-border{border-left-color:#B85C5C;}
+  .card.navy-border{border-left-color:#0C3547;}
+
+  /* ===== SECTION SUB-HEADER ===== */
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:19px;font-weight:700;color:#0C3547;padding-left:4px;}
+  .section-header.gold-accent{border-left:4px solid #C9A84C;padding-left:14px;}
+  .section-header.red-accent{border-left:4px solid #B85C5C;padding-left:14px;}
+
+  /* ===== DIVIDER ===== */
+  .gold-divider{width:60%;height:2px;background:#C9A84C;margin:36px auto;border-radius:2px;}
+  .gold-divider-full{width:100%;height:2px;background:#C9A84C;margin-top:auto;}
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box{border:2px solid #C9A84C;border-radius:10px;padding:18px 24px;text-align:center;font-size:15px;font-weight:600;color:#0C3547;margin-top:30px;background:#fff;}
+
+  /* ===== TWO COL LAYOUT ===== */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .col-title{font-size:18px;font-weight:700;color:#0C3547;margin-bottom:16px;padding-bottom:8px;border-bottom:3px solid #C9A84C;display:inline-block;}
+
+  /* ===== PROCESS STEPS ===== */
+  .process-row{display:flex;align-items:flex-start;gap:0;justify-content:center;flex-wrap:wrap;}
+  .step-card{background:#fff;border-radius:10px;padding:28px 20px 22px;box-shadow:0 2px 12px rgba(12,53,71,.07);text-align:center;flex:1;min-width:200px;max-width:250px;transition:transform .25s,box-shadow .25s;position:relative;}
+  .step-card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(12,53,71,.13);}
+  .step-num{font-size:36px;font-weight:800;color:#C9A84C;margin-bottom:8px;line-height:1;}
+  .step-title{font-size:16px;font-weight:700;color:#0C3547;margin-bottom:8px;}
+  .step-desc{font-size:13px;color:#4A6D7A;line-height:1.5;}
+  .step-arrow{display:flex;align-items:center;font-size:28px;color:#C9A84C;font-weight:700;padding:0 6px;margin-top:30px;}
+
+  /* ===== COMPARISON CARDS ===== */
+  .compare-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;}
+  .compare-card{border-radius:10px;padding:28px 26px;box-shadow:0 2px 12px rgba(12,53,71,.07);transition:transform .25s,box-shadow .25s;}
+  .compare-card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(12,53,71,.13);}
+  .compare-card.debt{background:#EAF3F8;border-left:5px solid #0C3547;}
+  .compare-card.equity{background:#F8F6F1;border-left:5px solid #C9A84C;}
+  .compare-card h3{font-size:20px;margin-bottom:16px;color:#0C3547;}
+  .compare-card ul{list-style:none;padding:0;}
+  .compare-card ul li{padding:6px 0;font-size:14px;color:#2D5563;position:relative;padding-left:18px;}
+  .compare-card ul li::before{content:"•";color:#C9A84C;font-weight:700;position:absolute;left:0;font-size:16px;}
+  .compare-label{margin-top:18px;padding:10px 14px;border-radius:6px;background:rgba(12,53,71,.06);font-size:13.5px;font-weight:600;color:#1A5E3A;text-align:center;}
+
+  /* ===== QUESTION CARDS ===== */
+  .q-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .q-card{background:#fff;border-radius:10px;padding:20px 22px;box-shadow:0 2px 10px rgba(12,53,71,.07);display:flex;align-items:center;gap:16px;transition:transform .25s,box-shadow .25s;}
+  .q-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(12,53,71,.13);}
+  .q-card:last-child:nth-child(odd){grid-column:1 / -1;max-width:50%;justify-self:center;}
+  .q-num{width:40px;height:40px;border-radius:50%;background:#C9A84C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;}
+  .q-text{font-size:14px;color:#0C3547;line-height:1.5;}
+
+  /* ===== CTA ===== */
+  .cta-box{background:#C9A84C;border-radius:10px;padding:20px 30px;text-align:center;font-size:16px;font-weight:700;color:#0C3547;margin-top:32px;cursor:pointer;transition:background .3s;display:inline-block;}
+  .cta-box:hover{background:#B8943F;}
+  .cta-box-outline{border:2px solid #C9A84C;border-radius:10px;padding:18px 26px;text-align:center;font-size:15px;font-weight:600;color:#0C3547;margin-top:30px;background:#fff;}
+  .cta-center{text-align:center;margin-top:36px;}
+  .contact-info{text-align:center;margin-top:18px;font-size:13.5px;color:#6B8D9A;}
+
+  /* ===== FOOTER LINE ===== */
+  .footer-line{width:100%;height:2px;background:#C9A84C;position:absolute;bottom:0;left:0;}
+
+  /* ===== INTRO TEXT ===== */
+  .intro-text{max-width:800px;margin:0 auto 24px;text-align:center;font-size:15.5px;color:#3A6070;line-height:1.7;}
+  .sub-header-center{text-align:center;font-size:20px;font-weight:700;color:#0C3547;margin-bottom:6px;}
+  .sub-subtitle-center{text-align:center;font-size:15px;color:#4A6D7A;margin-bottom:28px;}
+
+  /* ===== PORTADA ===== */
+  .portada{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 54px);background:#0C3547;text-align:center;padding:40px 20px;position:relative;}
+  .portada-brand{font-size:30px;letter-spacing:10px;color:#fff;font-weight:700;margin-top:22px;}
+  .portada-tagline{color:#C9A84C;font-style:italic;font-size:18px;margin-top:10px;}
+  .portada-divider{width:200px;height:2px;background:#C9A84C;margin:22px auto;}
+  .portada-pillars{color:#fff;font-size:16px;letter-spacing:.5px;}
+  .portada-pillars .gold-dot{color:#C9A84C;margin:0 10px;font-weight:700;}
+  .portada .footer-line{position:absolute;bottom:0;left:0;}
+
+  /* ===== BOTTOM NOTE ===== */
+  .bottom-note{text-align:center;margin-top:28px;font-size:13.5px;color:#6B8D9A;font-style:italic;}
+  .note-small{font-size:12px;color:#8A9DA5;font-style:italic;margin-top:4px;}
+  .note-bottom-box{margin-top:30px;padding:16px 22px;border-radius:8px;background:#0C3547;color:#fff;text-align:center;font-size:14.5px;font-weight:500;}
+
+  /* ===== BACKGROUNDS ===== */
+  .bg-ice{background:#EAF3F8;}
+  .bg-white{background:#fff;}
+  .bg-crema{background:#F8F6F1;}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:900px){
+    .cards-2x2,.compare-row,.two-col,.cards-3,.cards-4,.q-cards{grid-template-columns:1fr;}
+    .process-row{flex-direction:column;align-items:center;}
+    .step-arrow{transform:rotate(90deg);padding:4px 0;}
+    .step-card{max-width:100%;}
+    .q-card:last-child:nth-child(odd){max-width:100%;}
+  }
+  @media(max-width:600px){
+    .tab-btn{font-size:11px;padding:10px 6px;min-width:90px;}
+    .header-bar{font-size:18px;padding:14px 18px;}
+    .slide{padding:28px 4% 50px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TAB BAR ===== -->
+<nav class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="0">1. Portada</button>
+  <button class="tab-btn" data-tab="1">2. El Desafío</button>
+  <button class="tab-btn" data-tab="2">3. Deuda vs Equity</button>
+  <button class="tab-btn" data-tab="3">4. Solución</button>
+  <button class="tab-btn" data-tab="4">5. ¿Para Quién?</button>
+  <button class="tab-btn" data-tab="5">6. ¿Te Identificas?</button>
+  <button class="tab-btn" data-tab="6">7. Cómo Empezar</button>
+</nav>
+
+<!-- ========================================== -->
+<!-- TAB 1 — PORTADA                            -->
+<!-- ========================================== -->
+<div class="tab-content active" data-tab="0">
+  <div class="portada">
+    <!-- SVG LOGO -->
+    <svg width="140" height="150" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+      <!-- Triangle outline -->
+      <polygon points="70,10 130,120 10,120" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Dashed vertical center line from apex past base -->
+      <line x1="70" y1="10" x2="70" y2="140" stroke="#C9A84C" stroke-width="2" stroke-dasharray="6,5"/>
+    </svg>
+    <div class="portada-brand">C A P I T A</div>
+    <div class="portada-tagline">Consultoría financiera para empresas que crecen</div>
+    <div class="portada-divider"></div>
+    <div class="portada-pillars">
+      Planeación financiera y estratégica<span class="gold-dot">·</span>Levantamiento de capital
+    </div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- TAB 2 — EL DESAFÍO                         -->
+<!-- ========================================== -->
+<div class="tab-content bg-ice" data-tab="1">
+  <div class="slide">
+    <div class="header-bar">El Desafío: Crecer Sin Capital ni Preparación</div>
+
+    <!-- Section A -->
+    <div class="section-header gold-accent">📈 El momento crítico</div>
+    <p class="slide-subtitle">El cuello de botella de capital frena a empresas que ya probaron su modelo.</p>
+    <div class="cards-grid cards-2x2">
+      <div class="card"><span class="card-icon">📈</span><div class="card-body"><div class="card-title">Ventas creciendo, pero sin caja para contratar o equipar</div></div></div>
+      <div class="card"><span class="card-icon">🚫</span><div class="card-body"><div class="card-title">Oportunidades perdidas por falta de músculo financiero</div></div></div>
+      <div class="card"><span class="card-icon">🏦</span><div class="card-body"><div class="card-title">Bancos que dicen 'no' sin explicar por qué</div></div></div>
+      <div class="card"><span class="card-icon">📄</span><div class="card-body"><div class="card-title">Inversionistas que piden documentos que no existen</div></div></div>
+    </div>
+
+    <!-- Divider -->
+    <div class="gold-divider"></div>
+
+    <!-- Section B -->
+    <div class="section-header red-accent">🔍 El problema real</div>
+    <p class="slide-subtitle">No es falta de capital, es falta de preparación. El 70% de los rechazos no son por el negocio, sino por cómo se presenta.*<br><span class="note-small">*Rango típico estimado</span></p>
+    <div class="cards-grid cards-2x2">
+      <div class="card crema red-border"><span class="card-icon">📊</span><div class="card-body"><div class="card-title">Sin modelo financiero</div><div class="card-desc">No puedes demostrar capacidad de pago ni proyecciones creíbles.</div></div></div>
+      <div class="card crema red-border"><span class="card-icon">💬</span><div class="card-body"><div class="card-title">Sin narrativa clara</div><div class="card-desc">El inversionista no entiende tu negocio en 5 minutos.</div></div></div>
+      <div class="card crema red-border"><span class="card-icon">📁</span><div class="card-body"><div class="card-title">Sin data room</div><div class="card-desc">Pierdes credibilidad en la primera reunión.</div></div></div>
+      <div class="card crema red-border"><span class="card-icon">🧑‍💼</span><div class="card-body"><div class="card-title">Sin CFO estratégico</div><div class="card-desc">Nadie traduce tu operación a lenguaje financiero.</div></div></div>
+    </div>
+
+    <div class="highlight-box">⚠️ El costo oculto: cada mes sin capital es crecimiento perdido.</div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- TAB 3 — DEUDA VS EQUITY                    -->
+<!-- ========================================== -->
+<div class="tab-content bg-white" data-tab="2">
+  <div class="slide">
+    <div class="header-bar">De la Planeación a la Financiación</div>
+    <p class="intro-text">En Capita no solo te ayudamos a planear tu estrategia financiera: <strong>te acompañamos hasta cerrar la financiación</strong> que tu empresa necesita. Pero antes de salir al mercado, hay una decisión estratégica fundamental:</p>
+    <div class="sub-header-center">Deuda vs. Equity: ¿qué camino tomar?</div>
+    <p class="sub-subtitle-center">No hay instrumento "mejor"; hay uno correcto para tu momento.</p>
+
+    <div class="compare-row">
+      <div class="compare-card debt">
+        <h3>💳 Deuda</h3>
+        <ul>
+          <li>Mantienes el 100% de tu empresa</li>
+          <li>Requiere capacidad de pago demostrable</li>
+          <li>Ideal para capital de trabajo o activos fijos</li>
+          <li>Costo: tasa de interés (fija o variable)</li>
+        </ul>
+        <div class="compare-label">✅ Mejor si tienes flujo de caja estable</div>
+      </div>
+      <div class="compare-card equity">
+        <h3>🤝 Equity</h3>
+        <ul>
+          <li>Cedes participación a cambio de capital</li>
+          <li>No requiere pagos fijos inmediatos</li>
+          <li>Ideal para crecimiento agresivo o I+D</li>
+          <li>Costo: dilución de propiedad</li>
+        </ul>
+        <div class="compare-label">✅ Mejor si priorizas velocidad de crecimiento</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">Tu situación define el camino. Nosotros te ayudamos a elegir — y a llegar hasta el cierre.</div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- TAB 4 — NUESTRA SOLUCIÓN                   -->
+<!-- ========================================== -->
+<div class="tab-content bg-ice" data-tab="3">
+  <div class="slide">
+    <div class="header-bar">Tu CFO estratégico, cuando más lo necesitas</div>
+    <p class="slide-subtitle" style="text-align:center;">Un método probado en 4 pasos para prepararte y levantar capital.</p>
+
+    <div class="process-row">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Diagnóstico</div>
+        <div class="step-desc">Evaluamos tu situación financiera, capacidad de pago y opciones reales de financiación.</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Preparación</div>
+        <div class="step-desc">Construimos modelo financiero, narrativa de inversión y data room profesional.</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Estructuración</div>
+        <div class="step-desc">Definimos instrumento, monto objetivo, términos y estrategia de aproximación.</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Levantamiento</div>
+        <div class="step-desc">Acompañamos roadshow, negociación con bancos/fondos y cierre de la operación.</div>
+      </div>
+    </div>
+
+    <div class="note-bottom-box">Acompañamiento de punta a punta — como tener un CFO sin contratarlo.</div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- TAB 5 — ¿PARA QUIÉN ES?                    -->
+<!-- ========================================== -->
+<div class="tab-content bg-white" data-tab="4">
+  <div class="slide">
+    <div class="header-bar">¿Para quién es Capita?</div>
+    <p class="slide-subtitle" style="text-align:center;">Trabajamos con empresas que ya venden, pero necesitan escalar.</p>
+
+    <div class="two-col">
+      <!-- LEFT -->
+      <div>
+        <div class="col-title">🎯 Perfil Ideal</div>
+        <div class="cards-grid cards-1" style="gap:14px;">
+          <div class="card"><span class="card-icon">💰</span><div class="card-body"><div class="card-title">Ingresos COP $2.000M–$5.000M/año</div></div></div>
+          <div class="card"><span class="card-icon">👤</span><div class="card-body"><div class="card-title">Fundador-gerente con experiencia en su industria (35–55 años)</div></div></div>
+          <div class="card"><span class="card-icon">📅</span><div class="card-body"><div class="card-title">2+ años de operación con ventas recurrentes</div></div></div>
+        </div>
+      </div>
+      <!-- RIGHT -->
+      <div>
+        <div class="col-title">✅ Requisitos de Elegibilidad</div>
+        <div class="cards-grid cards-1" style="gap:14px;">
+          <div class="card crema"><span class="card-icon">🏢</span><div class="card-body"><div class="card-title">Persona jurídica constituida en Colombia (NIT activo)</div></div></div>
+          <div class="card crema"><span class="card-icon">📊</span><div class="card-body"><div class="card-title">Mínimo 12 meses consecutivos de ventas</div></div></div>
+          <div class="card crema"><span class="card-icon">📋</span><div class="card-body"><div class="card-title">Estados financieros con notas (1–2 años)</div></div></div>
+          <div class="card crema"><span class="card-icon">🌎</span><div class="card-body"><div class="card-title">Domicilio Colombia (o extranjera con proyecto productivo local)</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-note">Sectores: fintechs, manufactura, servicios B2B, distribución, construcción, tecnología, salud privada.</div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- TAB 6 — ¿TE IDENTIFICAS?                   -->
+<!-- ========================================== -->
+<div class="tab-content bg-ice" data-tab="5">
+  <div class="slide">
+    <div class="header-bar">5 preguntas para saber si estamos listos</div>
+    <p class="slide-subtitle" style="text-align:center;">Si respondes "sí" a 3 o más, hablemos.</p>
+
+    <div class="q-cards">
+      <div class="q-card"><div class="q-num">1</div><div class="q-text">¿Tus ventas crecen pero sientes que el capital no alcanza para escalar?</div></div>
+      <div class="q-card"><div class="q-num">2</div><div class="q-text">¿Has sido rechazado por un banco o no sabes cómo acercarte a un fondo?</div></div>
+      <div class="q-card"><div class="q-num">3</div><div class="q-text">¿Tienes contador pero no un CFO que piense estratégicamente?</div></div>
+      <div class="q-card"><div class="q-num">4</div><div class="q-text">¿Sabrías decir hoy cuánto capital necesitas y en qué forma (deuda o equity)?</div></div>
+      <div class="q-card"><div class="q-num">5</div><div class="q-text">¿Tienes un modelo financiero y pitch deck listos para un inversionista?</div></div>
+    </div>
+
+    <div class="cta-center">
+      <div class="cta-box">Si respondiste SÍ a 3 o más → eres exactamente nuestro cliente.</div>
+    </div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- TAB 7 — CÓMO EMPEZAR                       -->
+<!-- ========================================== -->
+<div class="tab-content bg-crema" data-tab="6">
+  <div class="slide">
+    <div class="header-bar">El primer paso: diagnóstico financiero</div>
+    <p class="slide-subtitle" style="text-align:center;">En una sesión inicial, mapeamos tu situación y te damos un plan claro.</p>
+
+    <div class="cards-grid cards-3">
+      <div class="card"><span class="card-icon">🩺</span><div class="card-body"><div class="card-title">Salud financiera</div><div class="card-desc">Evaluación de capacidad de endeudamiento, flujo de caja y solidez operativa.</div></div></div>
+      <div class="card"><span class="card-icon">🗺️</span><div class="card-body"><div class="card-title">Mapa de opciones</div><div class="card-desc">Deuda, equity o mixto — con pros, contras y recomendación para tu caso.</div></div></div>
+      <div class="card"><span class="card-icon">📍</span><div class="card-body"><div class="card-title">Hoja de ruta</div><div class="card-desc">Plan personalizado con pasos concretos, entregables y timeline estimado.</div></div></div>
+    </div>
+
+    <div class="cta-center">
+      <div class="cta-box" style="font-size:18px;padding:22px 42px;">📅 Agenda tu diagnóstico inicial — sin costo, sin compromiso</div>
+    </div>
+    <div class="contact-info">contacto@capita.co &nbsp;|&nbsp; www.capita.co</div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+(function(){
+  const btns=document.querySelectorAll('.tab-btn');
+  const tabs=document.querySelectorAll('.tab-content');
+  function activate(i){
+    btns.forEach(b=>b.classList.remove('active'));
+    tabs.forEach(t=>{t.classList.remove('active');t.style.display='none';});
+    btns[i].classList.add('active');
+    tabs[i].style.display='block';
+    // Re-trigger animation
+    void tabs[i].offsetWidth;
+    tabs[i].classList.add('active');
+    btns[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>activate(i)));
+  // Keyboard nav
+  document.addEventListener('keydown',e=>{
+    const curr=[...btns].findIndex(b=>b.classList.contains('active'));
+    if(e.key==='ArrowRight'&&curr<btns.length-1){activate(curr+1);e.preventDefault();}
+    if(e.key==='ArrowLeft'&&curr>0){activate(curr-1);e.preventDefault();}
+  });
+})();
+</script>
+</body>
+</html>
